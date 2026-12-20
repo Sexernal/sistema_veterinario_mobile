@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 142" width="1000" height="142" role="img" aria-labelledby="title">
+<title id="title">Booking flow · Flujo de reserva de citas</title>
+<rect width="1000" height="142" rx="13" fill="#11283f"/>
+<g stroke="#c9b7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M272 71h46m-10-10 10 10-10 10m375-10h46m-10-10 10 10-10 10"/>
+</g>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+  <text x="141" y="51" font-weight="bold" font-size="20" fill="#c9b7ff" letter-spacing="2.5">API</text>
+  <text x="141" y="97" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="25" fill="#f4f9ff">GET /citas/slots</text>
+  <text x="500" y="51" font-weight="bold" font-size="20" fill="#c9b7ff" letter-spacing="2.5">React Native</text>
+  <text x="500" y="97" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="25" fill="#f4f9ff">slotSelected</text>
+  <text x="858" y="51" font-weight="bold" font-size="20" fill="#c9b7ff" letter-spacing="2.5">API</text>
+  <text x="858" y="97" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="25" fill="#f4f9ff">POST /citas</text>
+</g>
+</svg>
