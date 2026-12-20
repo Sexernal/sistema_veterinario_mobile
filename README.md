@@ -1,48 +1,31 @@
-# Sistema Veterinario Móvil
-Aplicación móvil para gestión veterinaria desarrollada con React Native (Expo) y TypeScript. Esta app permite a los usuarios (dueños de mascotas) editar su perfil, gestionar citas, historiales médicos y más, conectándose a una API backend desarrollada en Express.
+# Veterinary app for pet owners
 
-## Tecnologías
--**React Native** (v0.81.5) con **Expo** (v54)
--**TypeScript** (v5.9.2)
--**React Navigation** (stack, bottom tabs, elementos)
--**Axios** para consumo de API REST
--**AsyncStorage** para almacenamiento local
--**Expo Vector Icons** para iconografía
--**@react-native-community/datetimepicker** para selección de fechas
--**React Native Reanimated** y **Gesture Handler** para animaciones fluidas
--**ESLint** configurado con Expo para mantener calidad de código
+[Leer en español](README.es.md)
 
-## Características
+**React Native · Expo · TypeScript** — Pet owners can choose a pet, check appointment times and consult medical and vaccination records. The app shares its [Express API](https://github.com/Sexernal/api_express_mysql_produccion) with the [staff portal](https://github.com/Sexernal/sistema_veterinario/tree/update-2026-02-07-ultima-subida).
 
-- **Autenticación**: Login de usuarios con manejo de sesiones mediante tokens JWT almacenados en AsyncStorage.
-- **Conexión a API**: Comunicación con backend Express a través de Axios.
-- **Navegación fluida**: Navegación por tabs y stack con transiciones animadas.
-- **Interfaz moderna**: Diseño limpio y responsive, adaptable a distintos tamaños de pantalla.
-- **Manejo de estados**: Uso de hooks de React y contexto para la gestión de datos globales.
-- **Picker de fecha/hora**: Integración con datetimepicker para seleccionar fechas de citas.
+![Booking flow · GET /citas/slots → slotSelected → POST /citas](docs/flow.svg)
 
-## Requisitos previos
+## Follow a booking
 
-- Node.js (versión 18 o superior)
-- npm o yarn
-- Expo CLI (`npm install -g expo-cli`)
-- Dispositivo físico (iOS/Android) con la app Expo Go, o un emulador configurado
+1. The [booking screen](app/agendar-cita.tsx#L176) requests available slots for the chosen date and visit type.
+2. Changing the date clears the previous selection. The owner chooses a time from the new list.
+3. The screen [submits the appointment](app/agendar-cita.tsx#L247) to the API. The request includes the selected start time.
 
-## Instalación y configuración
+The [vaccination book](app/libro-vacunas.tsx) groups doses into series for each pet. The [medical history screen](app/historial-medico.tsx) loads the records for the selected pet.
 
-1. **Clona el repositorio**
-   ```bash
-   git clone https://github.com/Sexernal/sistema_veterinario_mobile.git
-   cd 
-   
-2. **Instala las dependencias**
+## Run locally
+
+Use Node.js, npm and an Expo environment compatible with the versions in [package.json](package.json). Connected screens need a test owner, a pet and a compatible [backend and schema](https://github.com/Sexernal/api_express_mysql_produccion/blob/main/INSTALL.md).
+
+```sh
+git clone https://github.com/Sexernal/sistema_veterinario_mobile.git
+cd sistema_veterinario_mobile
 npm install
-# o
-yarn install
+```
 
-3. **Configuracion de variable de entorno**
-Yo la manejo desde el api.ts y ya deberia estar conectada a el vercel
--para configurarlo debes usar tu IP (para saberlo puedes usar "ipconfig" desde PowerShell)
+Before signing in, point `API_URL` in [services/api.ts](services/api.ts) to your own test API. The base URL includes `/api/v1` and must be reachable from the device. A physical phone's `localhost` refers to the phone.
 
-4. **Inicia la aplicacion**
-npx expo start
+Run `npm start` to launch Expo. The repository also defines `npm run android`, `npm run ios` and `npm run lint`.
+
+**Manual check.** Select a time, change the day and confirm that booking requires a new time. Use a test system for any submission.
